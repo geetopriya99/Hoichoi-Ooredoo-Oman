@@ -1,4 +1,4 @@
-import { CalendarClock, Check, CheckCircle2, Copy, FolderOpen, Image as ImageIcon, Loader, MessageCircle, MessageSquareText, PanelTop } from 'lucide-react';
+import { Check, CheckCircle2, Copy, FolderOpen, Image as ImageIcon, MessageCircle, MessageSquareText, PanelTop } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { cn, longDate, parts, todayISO } from '../lib/utils';
 import { Badge } from './ui/badge';
@@ -9,7 +9,6 @@ import { Skeleton } from './ui/skeleton';
 import { EmptyState, Section } from './Section';
 
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const daysUntil = (iso) => Math.round((new Date(iso + 'T00:00:00') - new Date(todayISO() + 'T00:00:00')) / 864e5);
 const formatIcon = (f) => (/whatsapp/i.test(f) ? MessageCircle : /banner/i.test(f) ? PanelTop : /sms/i.test(f) ? MessageSquareText : ImageIcon);
 
 function CopyBlock({ label, text, bangla }) {
@@ -29,11 +28,7 @@ function CopyBlock({ label, text, bangla }) {
 }
 
 function Status({ c }) {
-  if (c.url) return <Badge variant="good"><CheckCircle2 className="size-3" />Ready</Badge>;
-  if (!c.date) return <Badge variant="muted">Date TBA</Badge>;
-  const d = daysUntil(c.date);
-  if (d < 0) return <Badge variant="warn"><Loader className="size-3" />In production</Badge>;
-  return <Badge variant="outline"><CalendarClock className="size-3" />{d === 0 ? 'Due today' : d === 1 ? 'Due tomorrow' : `Due in ${d} days`}</Badge>;
+  return c.url ? <Badge variant="good"><CheckCircle2 className="size-3" />Ready</Badge> : null;
 }
 
 function Row({ c, next }) {
