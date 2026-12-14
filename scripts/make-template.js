@@ -16,14 +16,5 @@ for (let d = new Date('2026-11-16T12:00:00'); d <= new Date('2026-12-14T12:00:00
   weeks.push([d.toISOString().slice(0, 10), '', '', '', '', '']);
 add('Weekly Bulk', weeks, [22, 24, 12, 28, 16, 40]);
 
-add('Initiatives', [
-  ['Initiative', 'Description', 'Owner', 'Status', 'Target Date'],
-  ['WhatsApp flyer push before every release', 'A flyer and ready-to-forward WhatsApp copy for each new title, shared 2–3 days before release.', 'hoichoi', 'Proposed', ''],
-  ['Title hook in the weekly bulk SMS', "Lead Ooredoo's weekly bulk with the week's biggest release and a one-tap access link.", 'hoichoi × Ooredoo', 'Proposed', ''],
-  ['Bangladeshi content spotlight', 'Feature titles like Selfie for the Bangladeshi community in Oman.', 'hoichoi', 'Proposed', ''],
-  ['Weekend reminders', 'Thursday evening nudges ahead of the Oman weekend, when viewing peaks.', 'Ooredoo', 'Proposed', ''],
-], [40, 70, 18, 14, 14]);
-
-
 XLSX.writeFile(wb, 'templates/partner-hub-template.xlsx');
 console.log('wrote templates/partner-hub-template.xlsx');

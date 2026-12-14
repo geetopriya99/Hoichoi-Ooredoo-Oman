@@ -1,4 +1,4 @@
-import { Check, Copy, Download, Image as ImageIcon, Lightbulb, MessageCircle, Target, UserRound } from 'lucide-react';
+import { Check, Copy, Download, Image as ImageIcon, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 import { longDate } from '../lib/utils';
 import { Badge } from './ui/badge';
@@ -42,37 +42,6 @@ export function Flyers({ hub }) {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{flyers.map((f, i) => <FlyerCard key={i} f={f} />)}</div>
       ) : (
         <EmptyState icon={ImageIcon} title="No flyers or banners published yet">{hub && !hub.connected ? NOT_CONNECTED : 'New creatives will appear here as soon as they are added.'}</EmptyState>
-      )}
-    </Section>
-  );
-}
-
-const statusVariant = (s) => (/live|done|complete/i.test(s) ? 'good' : /progress|ongoing|running/i.test(s) ? 'warn' : 'outline');
-
-export function Initiatives({ hub }) {
-  const list = hub?.initiatives || [];
-  return (
-    <Section id="initiatives" number="05" eyebrow="Growing engagement" title="What we're doing to grow it."
-      lede="The initiatives hoichoi is running with Ooredoo Oman to lift sign-ups and viewing, and where each one stands.">
-      {list.length ? (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {list.map((it, i) => (
-            <Card key={i} className="flex flex-col p-6">
-              <div className="flex items-start justify-between">
-                <span className="font-display text-4xl font-bold text-off [-webkit-text-stroke:1px_#e2e2e2]">{String(i + 1).padStart(2, '0')}</span>
-                {it.status && <Badge variant={statusVariant(it.status)}>{it.status}</Badge>}
-              </div>
-              <div className="mt-3 font-display text-lg font-semibold leading-snug text-soot">{it.title}</div>
-              {it.detail && <p className="mt-2 text-[13.5px] leading-relaxed text-mg">{it.detail}</p>}
-              <div className="mt-auto flex flex-wrap gap-4 pt-5 text-xs text-lg">
-                {it.owner && <span className="flex items-center gap-1.5"><UserRound className="size-3.5" />{it.owner}</span>}
-                {it.target && <span className="flex items-center gap-1.5"><Target className="size-3.5" />{it.target}</span>}
-              </div>
-            </Card>
-          ))}
-        </div>
-      ) : (
-        <EmptyState icon={Lightbulb} title="Initiatives coming soon">{hub && !hub.connected ? NOT_CONNECTED : 'Engagement plans will be listed here.'}</EmptyState>
       )}
     </Section>
   );

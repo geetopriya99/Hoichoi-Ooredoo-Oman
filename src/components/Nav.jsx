@@ -4,7 +4,7 @@ import { cn } from '../lib/utils';
 
 const LINKS = [
   ['accesses', 'Accesses'], ['weekly', 'Weekly pulse'], ['titles', 'Titles'],
-  ['flyers', 'Flyers & banners'], ['initiatives', 'Initiatives'],
+  ['flyers', 'Flyers & banners'],
 ];
 
 export function Lockup({ className }) {

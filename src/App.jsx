@@ -6,7 +6,7 @@ import Hero from './components/Hero';
 import Accesses from './components/Accesses';
 import Weekly from './components/Weekly';
 import Titles from './components/Titles';
-import { Flyers, Initiatives } from './components/HubSections';
+import { Flyers } from './components/HubSections';
 
 export default function App() {
   const access = useSheet('access');
@@ -28,7 +28,6 @@ export default function App() {
         {weeks.length > 0 && <Weekly weeks={weeks} connected={hub.data?.connected} />}
         <Titles data={titles.data} />
         <Flyers hub={hub.data} />
-        <Initiatives hub={hub.data} />
       </main>
       <footer className="mt-10 border-t border-hair">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 py-10 md:flex-row md:items-center md:px-10">

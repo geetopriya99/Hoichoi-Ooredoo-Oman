@@ -12,7 +12,7 @@ WhatsApp flyers, engagement initiatives and hoichoi global updates. All content 
 |---|---|
 | Daily accesses (one tab per month, col A date, col B acquisitions) | Hero, KPIs, daily chart, weekly pulse |
 | Upcoming titles (Creatives Link cells hyperlinked to Drive) | Content slate |
-| Partner Hub (upload `templates/partner-hub-template.xlsx`) — tabs Flyers, Weekly Bulk, Initiatives | Flyers, bulk status, initiatives |
+| Partner Hub (upload `templates/partner-hub-template.xlsx`) — tabs Flyers, Weekly Bulk | Flyers & banners, bulk status |
 
 Every sheet must be shared "Anyone with the link → Viewer". Flyer images must be Drive *file* links shared the same way.
 Data is cached 5 minutes; the "Synced" pill in the nav forces a refresh.
