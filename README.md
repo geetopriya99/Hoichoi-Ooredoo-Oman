@@ -15,4 +15,4 @@ WhatsApp flyers, engagement initiatives and hoichoi global updates. All content 
 | Partner Hub (upload `templates/partner-hub-template.xlsx`) — tabs Flyers, Weekly Bulk | Flyers & banners, bulk status |
 
 Every sheet must be shared "Anyone with the link → Viewer". Flyer images must be Drive *file* links shared the same way.
-Data is cached 5 minutes; the "Synced" pill in the nav forces a refresh.
+Data is cached about 1 minute; the "Synced" pill in the nav forces a refresh.

@@ -11,5 +11,5 @@ export const SHEETS = {
   hub: process.env.HUB_SHEET_ID || '',
 };
 
-export const CACHE_MINUTES = 5;
+export const CACHE_MINUTES = 1;
 export const PORT = Number(process.env.PORT || 5174);

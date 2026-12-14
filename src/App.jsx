@@ -33,7 +33,7 @@ export default function App() {
       <footer className="mt-10 border-t border-hair">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 py-10 md:flex-row md:items-center md:px-10">
           <Lockup />
-          <div className="font-mono text-[10px] uppercase tracking-[.14em] text-[#999]">hoichoi × Ooredoo Oman · Confidential · Data refreshes from source every 5 minutes</div>
+          <div className="font-mono text-[10px] uppercase tracking-[.14em] text-[#999]">hoichoi × Ooredoo Oman · Confidential · Data refreshes from source every minute</div>
         </div>
       </footer>
     </>
