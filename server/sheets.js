@@ -106,7 +106,8 @@ export async function access(force) {
 
 export async function titles(force) {
   const wb = await loadWorkbook(SHEETS.titles, force);
-  const list = rows(wb.Sheets[wb.SheetNames[0]])
+  const tab = wb.SheetNames.find((n) => /title|calendar/i.test(n)) || wb.SheetNames[0];
+  const list = rows(wb.Sheets[tab])
     .map((r) => {
       const release = pick(r, 'releasedate', 'release');
       const assets = pick(r, 'creativeslink', 'assets', 'partnerassets');
@@ -179,3 +180,32 @@ export async function hub(force) {
   };
 }
 
+
+// Flyers & banners calendar — a tab in the titles spreadsheet named like "Flyers and Banners"
+const blank = (s) => !s || /^(tbd|tba|n\/?a|-|—)$/i.test(s.trim());
+const isFile = (url) => /\/file\/d\/|[?&]id=|\.(png|jpe?g|webp|gif)(\?|$)/i.test(url || '');
+
+export async function creatives(force) {
+  const wb = await loadWorkbook(SHEETS.titles, force);
+  const name = wb.SheetNames.find((n) => /flyer|banner|creative/i.test(n));
+  if (!name) return { items: [] };
+  const items = rows(wb.Sheets[name])
+    .map((r) => {
+      const linkCell = pick(r, 'creativeslink', 'creative', 'link');
+      const url = linkCell?.link || null;
+      const bn = text(pick(r, 'copiesbengali', 'bengali'));
+      const en = text(pick(r, 'copiesenglish', 'english'));
+      return {
+        title: text(pick(r, 'title')),
+        format: text(pick(r, 'format')),
+        date: parseDate(pick(r, 'deliverydate', 'date')),
+        url,
+        image: url && isFile(url) ? driveImage(url) : null,
+        notApplicable: /^n\/?a$/i.test(text(linkCell)),
+        copyBn: blank(bn) ? '' : bn,
+        copyEn: blank(en) ? '' : en,
+      };
+    })
+    .filter((c) => c.title);
+  return { tab: name, items };
+}

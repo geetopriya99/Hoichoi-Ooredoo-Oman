@@ -3,11 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PORT } from './config.js';
-import { access, titles, hub } from './sheets.js';
+import { access, titles, hub, creatives } from './sheets.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
-const routes = { '/api/access': access, '/api/titles': titles, '/api/hub': hub };
+const routes = { '/api/access': access, '/api/titles': titles, '/api/hub': hub, '/api/creatives': creatives };
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.json': 'application/json' };
 
 http.createServer(async (req, res) => {

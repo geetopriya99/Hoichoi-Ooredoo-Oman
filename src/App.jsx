@@ -12,10 +12,11 @@ export default function App() {
   const access = useSheet('access');
   const titles = useSheet('titles');
   const hub = useSheet('hub');
+  const creatives = useSheet('creatives');
 
   const stats = useMemo(() => (access.data ? computeStats(access.data.days) : null), [access.data]);
   const weeks = useMemo(() => (access.data ? computeWeeks(access.data.days, hub.data?.bulk) : []), [access.data, hub.data]);
-  const refresh = () => { access.reload(true); titles.reload(true); hub.reload(true); };
+  const refresh = () => { access.reload(true); titles.reload(true); hub.reload(true); creatives.reload(true); };
   const error = access.error || titles.error;
 
   return (
@@ -27,7 +28,7 @@ export default function App() {
         <Accesses data={access.data} stats={stats} />
         {weeks.length > 0 && <Weekly weeks={weeks} connected={hub.data?.connected} />}
         <Titles data={titles.data} />
-        <Flyers hub={hub.data} />
+        <Flyers data={creatives.data} />
       </main>
       <footer className="mt-10 border-t border-hair">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 py-10 md:flex-row md:items-center md:px-10">
