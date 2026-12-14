@@ -12,9 +12,9 @@ const daysUntil = (iso) => Math.round((new Date(iso + 'T00:00:00') - new Date(to
 
 function KeyArt({ t, status }) {
   return (
-    <div className="relative aspect-[32/11] overflow-hidden bg-velvet">
+    <div className="relative aspect-[1720/476] overflow-hidden bg-velvet">
       {t.image ? (
-        <img src={t.image} alt="" className="absolute inset-0 size-full object-cover object-[center_30%]" loading="lazy" referrerPolicy="no-referrer" />
+        <img src={t.image} alt="" className="absolute inset-0 size-full object-cover object-center" loading="lazy" referrerPolicy="no-referrer" />
       ) : (
         <>
           <div className="absolute inset-0" style={{ background: 'radial-gradient(120% 140% at 85% 10%, #d20820 0%, #6d0550 55%, #2b0220 100%)' }} />
