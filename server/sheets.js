@@ -13,6 +13,9 @@ async function loadWorkbook(id, force) {
   return wb;
 }
 
+// =HYPERLINK("url","label") cells carry their URL in the formula, not in cell.l
+const formulaLink = (f) => f?.match(/^=?\s*HYPERLINK\(\s*"(https?:\/\/[^"]+)"/i)?.[1] || null;
+
 // Rows as objects keyed by trimmed header; each value { v, link }
 function rows(ws) {
   if (!ws || !ws['!ref']) return [];
@@ -33,7 +36,7 @@ function rows(ws) {
       any = true;
       let v = cell.v;
       if (typeof v === 'string') v = v.trim();
-      const link = cell.l?.Target || (typeof v === 'string' && /^https?:\/\//.test(v) ? v : null);
+      const link = cell.l?.Target || formulaLink(cell.f) || (typeof v === 'string' && /^https?:\/\//.test(v) ? v : null);
       row[h] = { v, w: cell.w, link };
     });
     if (any) out.push(row);
